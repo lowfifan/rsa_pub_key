@@ -2,6 +2,7 @@ import rsa
 import sys
 import shutil
 import os
+import socket
 
 def generate_keypair(hostname):
     (pubkey, privkey) = rsa.newkeys(2048, poolsize=4)
@@ -14,7 +15,7 @@ def generate_keypair(hostname):
     pubkey_file.write(pubkey_str)
     pubkey_file.close()
 
-hostname = sys.argv[1]
+hostname = socket.gethostname()
 generate_keypair(hostname)
 out_path = f"../{hostname}"
 current_path = f"./{hostname}"
